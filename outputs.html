@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>All Programs</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    pre {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .output {
+      background: #111;
+      color: #00ff00;
+      padding: 12px;
+      border-radius: 6px;
+      font-family: monospace;
+      margin-bottom: 30px;
+    }
+
+    button {
+      margin: 5px 0 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+  </style>
+
+  <script>
+    function copyCode(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text);
+      alert("Copied!");
+    }
+  </script>
+</head>
+
+<body>
+
+  <h2>All 11 Programs - <a href="index.html">all program</a></h2>
+
+  <!-- 1 -->
+  <h3>1. Student Program</h3>
+  <button onclick="copyCode('out1')">Copy Output</button>
+  <pre class="output" id="out1">
+Enter Name: Alice
+Enter Roll Number: 101
+Enter Grade: A
+
+----- Student Details -----
+Name : Alice
+Roll Number : 101
+Grade : A
+</pre>
+
+  <!-- 2 -->
+  <h3>2. Calculator (Java)</h3>
+  <button onclick="copyCode('out2')">Copy Output</button>
+  <pre class="output" id="out2">
+Default Constructor
+Parameterized Constructor: 10, 20
+add(int, int): 15
+add(double, double): 8.0
+add(int, int, int): 6
+</pre>
+
+  <!-- 3 -->
+  <h3>3. Inheritance Programs</h3>
+  <button onclick="copyCode('out3')">Copy Output</button>
+  <pre class="output" id="out3">
+Program 1:
+This animal eats food.
+Dog barks.
+Exception caught: java.lang.ArithmeticException: / by zero
+
+Program 2:
+Grandparent class
+Parent class
+Child class
+
+Program 3:
+Vehicle started
+Car is driving
+Vehicle started
+Bike is riding
+</pre>
+
+  <!-- 4 -->
+  <h3>4. HTML Formatting</h3>
+  <button onclick="copyCode('out4')">Copy Output</button>
+  <pre class="output" id="out4">
+The browser renders formatted headings, paragraphs with bold/italic/marked/deleted text.
+An HTML table with Month and Date columns is displayed.
+An unordered (bulleted) list and an ordered (numbered) list are shown.
+</pre>
+
+  <!-- 5 -->
+  <h3>5. JavaScript Table</h3>
+  <button onclick="copyCode('out5')">Copy Output</button>
+  <pre class="output" id="out5">
+A styled HTML table appears with three columns: Number | Square | Cube
+Rows are shown for 0 through 10.
+Example: 5 | 25 | 125
+</pre>
+
+  <!-- 6 -->
+  <h3>6. Web Calculator</h3>
+  <button onclick="copyCode('out6')">Copy Output</button>
+  <pre class="output" id="out6">
+A table-layout calculator is displayed.
+Entering 10 and 3, clicking Addition → Answer: 13
+Clicking Division → Answer: 3.3333333333333335
+CLEAR ALL resets all fields to default.
+</pre>
+
+  <!-- 7 -->
+  <h3>7. Fibonacci</h3>
+  <button onclick="copyCode('out7')">Copy Output</button>
+  <pre class="output" id="out7">
+Input n = 7 → [0][1][1][2][3][5][8]
+Input n = 10 → [0][1][1][2][3][5][8][13][21][34]
+Input 0 → Value CANNOT be <= Zero (in red)
+</pre>
+
+  <!-- 8 -->
+  <h3>8. Navigator</h3>
+  <button onclick="copyCode('out8')">Copy Output</button>
+  <pre class="output" id="out8">
+A blue navigation bar with CV | Institute | Tutorial links is displayed.
+Clicking CV opens the table-structured CV page.
+Clicking Institute opens the KBN University website.
+Clicking Tutorial opens the W3Schools JavaScript tutorial.
+</pre>
+
+  <!-- 9 -->
+  <h3>9. XML + CSS</h3>
+  <button onclick="copyCode('out9')">Copy Output</button>
+  <pre class="output" id="out9">
+Three styled student cards appear in the browser.
+Each card shows:
+USN
+Name
+College
+Branch
+Year of Joining
+Email
+
+Cards have rounded borders and box shadows from the CSS stylesheet.
+</pre>
+
+  <!-- 10 -->
+  <h3>10. Servlet</h3>
+  <button onclick="copyCode('out10')">Copy Output</button>
+  <pre class="output" id="out10">
+GenericServlet:
+Browser displays → "Welcome To Generic Servlet World!"
+
+HttpServlet (doGet):
+Browser displays → "Welcome to my HTTP Servlet!"
+Handled by doGet method.
+</pre>
+
+  <!-- 11 -->
+  <h3>11. JSP</h3>
+  <button onclick="copyCode('out11')">Copy Output</button>
+  <pre class="output" id="out11">
+--- JSP Implicit & Explicit Objects ---
+
+Implicit Objects Information:
+Client IP: 127.0.0.1
+Server Info: Apache Tomcat/9.0.xx
+
+Explicit Objects:
+Date: Sat Apr 04 10:30:00 IST 2026
+Message: Explicit Object Example
+</pre>
+
+</body>
+
+</html>

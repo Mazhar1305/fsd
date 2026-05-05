@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Programs</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #111827;
+      padding: 24px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .program-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      margin: 0;
+    }
+
+    button {
+      border: none;
+      background: #2563eb;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      margin: 0;
+    }
+
+    code {
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+  <script>
+    function copyCode(id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text);
+      alert("Copied!");
+    }
+  </script>
+</head>
+
+<body>
+  <h2>All 11 Programs - Code Only</h2>
+  <h2>All 11 Programs - <a href="outputs.html">outputs</a></h2>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>1. Student Program</h3>
+      <button onclick="copyCode('code1')">Copy Code</button>
+    </div>
+    <pre><code id="code1">import java.util.Scanner;
+
+class Student {
+    String name;
+    int rollNumber;
+    char grade;
+
+    void inputDetails() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print(&quot;Enter Name: &quot;);
+        name = sc.nextLine();
+
+        System.out.print(&quot;Enter Roll Number: &quot;);
+        rollNumber = sc.nextInt();
+
+        System.out.print(&quot;Enter Grade: &quot;);
+        grade = sc.next().charAt(0);
+    }
+
+    void displayDetails() {
+        System.out.println(&quot;----- Student Details -----&quot;);
+        System.out.println(&quot;Name: &quot; + name);
+        System.out.println(&quot;Roll Number: &quot; + rollNumber);
+        System.out.println(&quot;Grade: &quot; + grade);
+    }
+}
+
+public class StudentDemo {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.inputDetails();
+        s1.displayDetails();
+    }
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>2. Calculator Program</h3>
+      <button onclick="copyCode('code2')">Copy Code</button>
+    </div>
+    <pre><code id="code2">public class Calculator {
+    int a, b;
+
+    Calculator() {
+        System.out.println(&quot;Default Constructor&quot;);
+    }
+
+    Calculator(int x, int y) {
+        a = x;
+        b = y;
+        System.out.println(&quot;Parameterized Constructor: &quot; + a + &quot;, &quot; + b);
+    }
+
+    int add(int x, int y) {
+        return x + y;
+    }
+
+    double add(double x, double y) {
+        return x + y;
+    }
+
+    int add(int x, int y, int z) {
+        return x + y + z;
+    }
+}
+
+public class CalculatorDemo {
+    public static void main(String[] args) {
+        Calculator c1 = new Calculator();
+        Calculator c2 = new Calculator(10, 20);
+
+        System.out.println(&quot;add(int, int): &quot; + c2.add(5, 10));
+        System.out.println(&quot;add(double, double): &quot; + c2.add(3.5, 4.5));
+        System.out.println(&quot;add(int, int, int): &quot; + c2.add(1, 2, 3));
+    }
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>3. Inheritance Programs</h3>
+      <button onclick="copyCode('code3')">Copy Code</button>
+    </div>
+    <pre><code id="code3">// Program 1: Single Inheritance with Exception Handling
+
+class Animal {
+    void eat() {
+        System.out.println(&quot;This animal eats food.&quot;);
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println(&quot;Dog barks.&quot;);
+    }
+
+    void divide(int a, int b) {
+        try {
+            int result = a / b;
+            System.out.println(&quot;Division Result: &quot; + result);
+        } catch (ArithmeticException e) {
+            System.out.println(&quot;Exception caught: &quot; + e);
+        }
+    }
+}
+
+public class SingleInheritanceDemo {
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        dog.eat();
+        dog.bark();
+        dog.divide(10, 0);
+    }
+}
+
+// Program 2: Multilevel Inheritance
+
+class Grandparent {
+    void show() {
+        System.out.println(&quot;Grandparent class&quot;);
+    }
+}
+
+class Parent extends Grandparent {
+    void display() {
+        System.out.println(&quot;Parent class&quot;);
+    }
+}
+
+class Child extends Parent {
+    void print() {
+        System.out.println(&quot;Child class&quot;);
+    }
+}
+
+public class MultilevelDemo {
+    public static void main(String[] args) {
+        Child obj = new Child();
+        obj.show();
+        obj.display();
+        obj.print();
+    }
+}
+
+// Program 3: Hierarchical Inheritance
+
+class Vehicle {
+    void start() {
+        System.out.println(&quot;Vehicle started&quot;);
+    }
+}
+
+class Car extends Vehicle {
+    void drive() {
+        System.out.println(&quot;Car is driving&quot;);
+    }
+}
+
+class Bike extends Vehicle {
+    void ride() {
+        System.out.println(&quot;Bike is riding&quot;);
+    }
+}
+
+public class HierarchicalDemo {
+    public static void main(String[] args) {
+        Car c = new Car();
+        c.start();
+        c.drive();
+
+        Bike b = new Bike();
+        b.start();
+        b.ride();
+    }
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>4. HTML Formatting Tags</h3>
+      <button onclick="copyCode('code4')">Copy Code</button>
+    </div>
+    <pre><code id="code4">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Formatting tags&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;This is heading 1&lt;/h1&gt;
+    &lt;h2&gt;This is heading 2&lt;/h2&gt;
+
+    &lt;p&gt;We use the &amp;lt;strong&amp;gt; tag to highlight &lt;strong&gt;important text&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;The &amp;lt;b&amp;gt; tag stands for &lt;b&gt;bold text&lt;/b&gt;.&lt;/p&gt;
+    &lt;p&gt;The important part is defined &lt;em&gt;in italic&lt;/em&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;i&gt;Lorem ipsum&lt;/i&gt; is dummy text used in layouts.&lt;/p&gt;
+    &lt;p&gt;Learn HTML on &lt;mark&gt;W3Docs.com&lt;/mark&gt;.&lt;/p&gt;
+    &lt;p&gt;She likes &lt;del&gt;violets&lt;/del&gt; snowdrops.&lt;/p&gt;
+    &lt;p&gt;&lt;s&gt;I am studying in high school.&lt;/s&gt;&lt;/p&gt;
+    &lt;p&gt;She likes &lt;del&gt;violets&lt;/del&gt;&lt;ins&gt;snowdrops&lt;/ins&gt;.&lt;/p&gt;
+
+    &lt;p&gt;Formula of water: H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+    &lt;p&gt;E = mc&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+
+    &lt;hr&gt;
+
+    &lt;h3&gt;Table&lt;/h3&gt;
+    &lt;table style=&quot;width:80%;&quot; border=&quot;1&quot;&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Month&lt;/th&gt;
+            &lt;th&gt;Date&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;January&lt;/td&gt;
+            &lt;td&gt;10.01.2026&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;February&lt;/td&gt;
+            &lt;td&gt;10.02.2026&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+
+    &lt;hr&gt;
+
+    &lt;h3&gt;Unordered list&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Coffee&lt;/li&gt;
+        &lt;li&gt;Tea&lt;/li&gt;
+        &lt;li&gt;Milk&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h3&gt;Ordered list&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Coffee&lt;/li&gt;
+        &lt;li&gt;Tea&lt;/li&gt;
+        &lt;li&gt;Milk&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>5. Squares and Cubes Table</h3>
+      <button onclick="copyCode('code5')">Copy Code</button>
+    </div>
+    <pre><code id="code5">&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;style&gt;
+        table, tr, td {
+            border: 1px solid black;
+            width: 33%;
+            text-align: center;
+            border-collapse: collapse;
+            background-color: lightblue;
+            color: black;
+        }
+
+        table {
+            margin: auto;
+        }
+    &lt;/style&gt;
+
+    &lt;script&gt;
+        document.write(&quot;&lt;table&gt;&quot;);
+        document.write(&quot;&lt;tr&gt;&lt;th colspan=&#x27;3&#x27;&gt;NUMBERS 0-10 WITH SQUARES AND CUBES&lt;/th&gt;&lt;/tr&gt;&quot;);
+        document.write(&quot;&lt;tr&gt;&lt;td&gt;Number&lt;/td&gt;&lt;td&gt;Square&lt;/td&gt;&lt;td&gt;Cube&lt;/td&gt;&lt;/tr&gt;&quot;);
+
+        for (var n = 0; n &lt;= 10; n++) {
+            document.write(&quot;&lt;tr&gt;&lt;td&gt;&quot; + n + &quot;&lt;/td&gt;&lt;td&gt;&quot; + (n * n) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + (n * n * n) + &quot;&lt;/td&gt;&lt;/tr&gt;&quot;);
+        }
+
+        document.write(&quot;&lt;/table&gt;&quot;);
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;/html&gt;</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>6. Simple Calculator Web Program</h3>
+      <button onclick="copyCode('code6')">Copy Code</button>
+    </div>
+    <pre><code id="code6">&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;style&gt;
+        table, td, th {
+            border: 1px solid black;
+            width: 33%;
+            text-align: center;
+            background-color: DarkGray;
+            border-collapse: collapse;
+        }
+
+        table {
+            margin: auto;
+        }
+
+        input {
+            text-align: right;
+        }
+    &lt;/style&gt;
+
+    &lt;script type=&quot;text/javascript&quot;&gt;
+        function calc(id) {
+            var v1 = parseFloat(document.getElementById(&quot;value1&quot;).value);
+            var v2 = parseFloat(document.getElementById(&quot;value2&quot;).value);
+            var res;
+
+            if (isNaN(v1) || isNaN(v2)) {
+                alert(&quot;ENTER VALID NUMBER&quot;);
+                return;
+            }
+
+            if (id == &quot;add&quot;)
+                res = v1 + v2;
+            else if (id == &quot;sub&quot;)
+                res = v1 - v2;
+            else if (id == &quot;mul&quot;)
+                res = v1 * v2;
+            else if (id == &quot;div&quot;)
+                res = v1 / v2;
+
+            document.getElementById(&quot;answer&quot;).value = res;
+        }
+
+        function cls() {
+            document.getElementById(&quot;value1&quot;).value = &quot;0&quot;;
+            document.getElementById(&quot;value2&quot;).value = &quot;0&quot;;
+            document.getElementById(&quot;answer&quot;).value = &quot;&quot;;
+        }
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;th colspan=&quot;4&quot;&gt;SIMPLE CALCULATOR&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;value1&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;text&quot; id=&quot;value1&quot; value=&quot;0&quot;/&gt;&lt;/td&gt;
+            &lt;td&gt;value2&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;text&quot; id=&quot;value2&quot; value=&quot;0&quot;/&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;&lt;input type=&quot;button&quot; value=&quot;Addition&quot; id=&quot;add&quot; onclick=&quot;calc(this.id)&quot;/&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;button&quot; value=&quot;Subtraction&quot; id=&quot;sub&quot; onclick=&quot;calc(this.id)&quot;/&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;button&quot; value=&quot;Multiplication&quot; id=&quot;mul&quot; onclick=&quot;calc(this.id)&quot;/&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;button&quot; value=&quot;Division&quot; id=&quot;div&quot; onclick=&quot;calc(this.id)&quot;/&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Answer:&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;text&quot; id=&quot;answer&quot; value=&quot;&quot; disabled/&gt;&lt;/td&gt;
+            &lt;td colspan=&quot;2&quot;&gt;
+                &lt;input type=&quot;button&quot; value=&quot;CLEAR ALL&quot; onclick=&quot;cls()&quot;/&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>7. Fibonacci Numbers</h3>
+      <button onclick="copyCode('code7')">Copy Code</button>
+    </div>
+    <pre><code id="code7">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Fibonacci numbers&lt;/title&gt;
+
+    &lt;style&gt;
+        #container-form {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 30%;
+            left: 40%;
+            width: 30%;
+            height: 40%;
+            box-shadow: 10px 10px 20px #6e6e6e;
+            border-radius: 20px;
+        }
+
+        #result {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 5%;
+            font-size: large;
+            color: rgb(42,180,0);
+            word-wrap: break-word;
+            width: 100%;
+        }
+
+        input[type=&#x27;number&#x27;] {
+            width: 70%;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgb(201,201,201);
+            padding: 5px;
+        }
+
+        #btn {
+            width: 30%;
+            border: none;
+            background-color: rgb(0,197,99);
+            border-radius: 50px;
+            cursor: pointer;
+            color: black;
+        }
+
+        #btn:hover {
+            background-color: white;
+            color: green;
+            border: 1px solid rgb(0,197,99);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id=&quot;container-form&quot;&gt;
+        &lt;input type=&quot;number&quot; id=&quot;en-num&quot; placeholder=&quot;Number&quot; required/&gt;&lt;br/&gt;
+        &lt;label for=&quot;number&quot;&gt;Enter Number&lt;/label&gt;
+        &lt;button type=&quot;button&quot; id=&quot;btn&quot;&gt;Find Sequence&lt;/button&gt;
+        &lt;div id=&quot;result&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        document.querySelector(&#x27;button&#x27;).addEventListener(&#x27;click&#x27;, function () {
+            var num = document.getElementById(&#x27;en-num&#x27;).value;
+            var res = document.getElementById(&#x27;result&#x27;);
+            res.innerHTML = &#x27;&#x27;;
+
+            if (num == &#x27;&#x27; || num &lt;= 0) {
+                res.style.color = &#x27;red&#x27;;
+                res.innerHTML = &#x27;Value CANNOT be &lt;= Zero&#x27;;
+                return;
+            }
+
+            num = parseInt(num);
+            var fib = [0, 1, 1];
+
+            for (let i = 3; i &lt; num; i++) {
+                fib.push(fib[i - 1] + fib[i - 2]);
+            }
+
+            for (let i = 0; i &lt; num; i++) {
+                res.innerHTML += &#x27;[&#x27; + fib[i] + &#x27;]&amp;nbsp;&amp;nbsp;&#x27;;
+            }
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>8. Navigator and CV Page</h3>
+      <button onclick="copyCode('code8')">Copy Code</button>
+    </div>
+    <pre><code id="code8">&lt;!-- navigator.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Navigator&lt;/title&gt;
+
+    &lt;style&gt;
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #nav {
+            width: 100vw;
+            height: 8vh;
+            display: flex;
+            align-items: center;
+            background-color: rgb(6,95,155);
+            color: white;
+            font-size: large;
+            font-family: Arial, sans-serif;
+            box-shadow: 0px 2px 40px slategray;
+        }
+
+        #logo {
+            margin-left: 2vw;
+            font-weight: bold;
+        }
+
+        #cen-nav {
+            margin-left: auto;
+            margin-right: 2vw;
+        }
+
+        #cen-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id=&quot;nav&quot;&gt;
+        &lt;div id=&quot;logo&quot;&gt;NAVIGATOR&lt;/div&gt;
+        &lt;div id=&quot;cen-nav&quot;&gt;
+            &lt;a href=&quot;cv.html&quot;&gt;CV&lt;/a&gt;
+            &lt;a href=&quot;https://www.kbn.university/&quot;&gt;Institute&lt;/a&gt;
+            &lt;a href=&quot;https://www.w3schools.com/js/&quot;&gt;Tutorial&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- cv.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My CV&lt;/title&gt;
+
+    &lt;style&gt;
+        table, tr, td, th {
+            border: 1px solid black;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            padding: 8px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Name&lt;/th&gt;
+            &lt;th&gt;DOB&lt;/th&gt;
+            &lt;th&gt;Qualifications&lt;/th&gt;
+            &lt;th&gt;Programming Skills&lt;/th&gt;
+            &lt;th&gt;Projects&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;John Doe&lt;/td&gt;
+            &lt;td&gt;01/01/2000&lt;/td&gt;
+            &lt;td&gt;
+                &lt;ol&gt;
+                    &lt;li&gt;BE-CSE (2022)&lt;/li&gt;
+                    &lt;li&gt;12th (2018)&lt;/li&gt;
+                    &lt;li&gt;10th (2016)&lt;/li&gt;
+                &lt;/ol&gt;
+            &lt;/td&gt;
+            &lt;td&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;Java, Python, JavaScript&lt;/li&gt;
+                    &lt;li&gt;HTML5, CSS3, ReactJS&lt;/li&gt;
+                    &lt;li&gt;MySQL, MongoDB&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/td&gt;
+            &lt;td&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;Student Mgmt System&lt;/li&gt;
+                    &lt;li&gt;E-Commerce Website&lt;/li&gt;
+                    &lt;li&gt;Chat Application&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>9. XML and CSS Student Details</h3>
+      <button onclick="copyCode('code9')">Copy Code</button>
+    </div>
+    <pre><code id="code9">&lt;!-- students.xml --&gt;
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;?xml-stylesheet type=&quot;text/css&quot; href=&quot;students.css&quot;?&gt;
+
+&lt;students&gt;
+    &lt;student&gt;
+        &lt;usn&gt;1KBN20CS001&lt;/usn&gt;
+        &lt;n&gt;Amaan Adeen&lt;/n&gt;
+        &lt;college&gt;Khaja Bandanawaz University&lt;/college&gt;
+        &lt;branch&gt;Computer Engineering&lt;/branch&gt;
+        &lt;year_of_joining&gt;2020&lt;/year_of_joining&gt;
+        &lt;email&gt;amaan@kbn.edu&lt;/email&gt;
+    &lt;/student&gt;
+
+    &lt;student&gt;
+        &lt;usn&gt;1KBN20CS002&lt;/usn&gt;
+        &lt;n&gt;Umar Farooq&lt;/n&gt;
+        &lt;college&gt;Khaja Bandanawaz University&lt;/college&gt;
+        &lt;branch&gt;Computer Engineering&lt;/branch&gt;
+        &lt;year_of_joining&gt;2020&lt;/year_of_joining&gt;
+        &lt;email&gt;umar@kbn.edu&lt;/email&gt;
+    &lt;/student&gt;
+
+    &lt;student&gt;
+        &lt;usn&gt;1KBN20CS003&lt;/usn&gt;
+        &lt;n&gt;Tausif Ahmad&lt;/n&gt;
+        &lt;college&gt;Khaja Bandanawaz University&lt;/college&gt;
+        &lt;branch&gt;Computer Engineering&lt;/branch&gt;
+        &lt;year_of_joining&gt;2020&lt;/year_of_joining&gt;
+        &lt;email&gt;tausif@kbn.edu&lt;/email&gt;
+    &lt;/student&gt;
+&lt;/students&gt;
+
+/* students.css */
+
+students {
+    display: block;
+    background-color: blanchedalmond;
+}
+
+student {
+    display: block;
+    margin: 2%;
+    padding: 10px;
+    border: 1px solid #6e6e6e;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: large;
+    box-shadow: 5px 5px 20px #6e6e6e;
+}
+
+usn, n, college, branch, year_of_joining, email {
+    display: block;
+    margin: 4px 0;
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>10. Generic Servlet and HTTP Servlet</h3>
+      <button onclick="copyCode('code10')">Copy Code</button>
+    </div>
+    <pre><code id="code10">// 1. Generic Servlet
+
+import java.io.*;
+import javax.servlet.*;
+
+public class MyGenericServlet extends GenericServlet {
+
+    public void service(ServletRequest req, ServletResponse res)
+            throws ServletException, IOException {
+
+        res.setContentType(&quot;text/html&quot;);
+        PrintWriter pw = res.getWriter();
+
+        pw.println(&quot;&lt;html&gt;&lt;head&gt;&quot;);
+        pw.println(&quot;&lt;title&gt;Generic Servlet&lt;/title&gt;&lt;/head&gt;&quot;);
+        pw.println(&quot;&lt;body&gt;&quot;);
+        pw.println(&quot;&lt;h2&gt;Welcome To Generic Servlet World!&lt;/h2&gt;&quot;);
+        pw.println(&quot;&lt;/body&gt;&lt;/html&gt;&quot;);
+
+        pw.close();
+    }
+}
+
+// 2. HTTP Servlet
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class MyHttpServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+        res.setContentType(&quot;text/html&quot;);
+        PrintWriter out = res.getWriter();
+
+        out.println(&quot;&lt;html&gt;&lt;body&gt;&quot;);
+        out.println(&quot;&lt;h2&gt;Welcome to my HTTP Servlet!&lt;/h2&gt;&quot;);
+        out.println(&quot;&lt;p&gt;Handled by doGet method.&lt;/p&gt;&quot;);
+        out.println(&quot;&lt;/body&gt;&lt;/html&gt;&quot;);
+
+        out.close();
+    }
+
+    public void doPost(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+    }
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <div class="program-head">
+      <h3>11. JSP Implicit and Explicit Objects</h3>
+      <button onclick="copyCode('code11')">Copy Code</button>
+    </div>
+    <pre><code id="code11">&lt;%@ page import=&quot;java.util.Date&quot; %&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Implicit and Explicit Objects in JSP&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;--- JSP Implicit &amp;amp; Explicit Objects ---&lt;/h2&gt;
+
+    &lt;!-- Implicit Objects --&gt;
+    &lt;h3&gt;Implicit Objects Information:&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Client IP: &lt;%= request.getRemoteAddr() %&gt;&lt;/li&gt;
+        &lt;li&gt;Server Info: &lt;%= application.getServerInfo() %&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;!-- Explicit Objects --&gt;
+    &lt;h3&gt;Explicit Objects:&lt;/h3&gt;
+    &lt;%
+        Date today = new Date();
+        String msg = &quot;Explicit Object Example&quot;;
+    %&gt;
+
+    &lt;p&gt;Date: &lt;%= today %&gt;&lt;/p&gt;
+    &lt;p&gt;Message: &lt;%= msg %&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </section>
+
+</body>
+
+</html>
